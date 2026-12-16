@@ -1,0 +1,65 @@
+.bshar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Sizes */
+.bshar-badge--sm {
+  font-size: var(--text-xs);
+  padding-block: 2px;
+  padding-inline: var(--space-2);
+}
+
+.bshar-badge--md {
+  font-size: var(--text-sm);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+}
+
+/* Variants */
+.bshar-badge--success {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--color-success);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.bshar-badge--warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.bshar-badge--danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.bshar-badge--info {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-info);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.bshar-badge--neutral {
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+/* Dot */
+.bshar-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Pulse Animation */
+.bshar-badge--pulse .bshar-badge__dot {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

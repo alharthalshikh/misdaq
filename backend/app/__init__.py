@@ -1,0 +1,1 @@
+"""BSHAR backend application package."""

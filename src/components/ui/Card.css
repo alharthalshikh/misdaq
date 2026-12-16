@@ -1,0 +1,53 @@
+.bshar-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+}
+
+/* Variants */
+.bshar-card--default {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow);
+}
+
+.bshar-card--solid {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+}
+
+.bshar-card--outlined {
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+
+/* Padding */
+.bshar-card--p-sm {
+  padding: var(--space-4);
+}
+.bshar-card--p-md {
+  padding: var(--space-6);
+}
+.bshar-card--p-lg {
+  padding: var(--space-8);
+}
+
+/* Hover Effects */
+.bshar-card--hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(13, 148, 136, 0.4);
+}
+
+.bshar-card__header {
+  margin-block-end: var(--space-4);
+}
+
+.bshar-card__footer {
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}

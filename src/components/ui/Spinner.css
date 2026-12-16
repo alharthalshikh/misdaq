@@ -1,0 +1,39 @@
+.bshar-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.bshar-spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.bshar-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+
+.bshar-spinner--lg {
+  width: 40px;
+  height: 40px;
+}
+
+.bshar-spinner--xl {
+  width: 56px;
+  height: 56px;
+}
+
+.bshar-spinner--primary {
+  color: var(--color-primary-start);
+}
+
+.bshar-spinner--white {
+  color: #ffffff;
+}
+
+.bshar-spinner__track {
+  opacity: 0.2;
+}
+
+.bshar-spinner__head {
+  opacity: 0.75;
+}

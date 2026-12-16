@@ -1,0 +1,49 @@
+project_id = "misdaq-platform"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173"]
+jwt_expiry = 3600
+enable_signup = true
+
+[functions.create-company]
+verify_jwt = true
+
+[functions.invite-member]
+verify_jwt = true
+
+[functions.accept-invitation]
+verify_jwt = true
+
+[functions.manage-member]
+verify_jwt = true
+
+[functions.generate-batch-codes]
+verify_jwt = true
+
+[functions.export-batch-codes]
+verify_jwt = true
+
+[functions.purge-batch-ciphertexts]
+verify_jwt = true
+
+[functions.revoke-code]
+verify_jwt = true
+
+[functions.verify-product]
+verify_jwt = false
+
+[functions.platform-admin]
+verify_jwt = true

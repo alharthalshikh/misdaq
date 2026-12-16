@@ -1,0 +1,255 @@
+/* LoginPage.css */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-ar);
+}
+
+/* ── Form Side ─────────────────────────────────── */
+
+.login-form-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-inline: var(--space-8);
+  padding-block: var(--space-8);
+  position: relative;
+  z-index: 10;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-2xl) !important;
+  padding: var(--space-10) var(--space-8) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.login-header {
+  text-align: center;
+  margin-block-end: var(--space-8);
+}
+
+.login-logo {
+  justify-content: center;
+  margin-block-end: var(--space-4);
+}
+
+.login-title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin-block-end: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.login-subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.login-alert {
+  margin-block-end: var(--space-4);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.login-submit-btn {
+  margin-block-start: var(--space-4);
+  padding-block: 0.875rem !important;
+  font-size: var(--text-lg) !important;
+  font-weight: 600 !important;
+}
+
+.login-demo-hint {
+  text-align: center;
+  margin-block-start: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  opacity: 0.85;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(13, 148, 136, 0.08);
+  border: 1px dashed rgba(16, 185, 129, 0.25);
+  direction: ltr;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--glass-border);
+  margin-block-end: var(--space-5);
+}
+
+.auth-tab {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  color: #ffffff;
+}
+
+.auth-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .login-form-container {
+    padding-inline: var(--space-4);
+    padding-block: var(--space-5);
+  }
+  .login-card {
+    padding: var(--space-6) var(--space-4) !important;
+    border-radius: var(--radius-xl) !important;
+  }
+  .login-header {
+    margin-block-end: var(--space-5);
+  }
+  .login-title {
+    font-size: var(--text-2xl);
+  }
+  .login-subtitle {
+    font-size: var(--text-sm);
+  }
+}
+
+.auth-text-link {
+  background: transparent;
+  border: none;
+  color: var(--color-primary-end);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-text-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Illustration Side ─────────────────────────── */
+
+.login-illustration-container {
+  flex: 1;
+  display: none;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #064e3b 0%, #0d9488 50%, #0f766e 100%);
+}
+
+@media (min-width: 1024px) {
+  .login-illustration-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.illustration-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.illustration-graphic {
+  position: relative;
+  margin-block-end: var(--space-8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shield-icon {
+  color: #34d399;
+  filter: drop-shadow(0 0 30px rgba(52, 211, 153, 0.5));
+  animation: float 6s ease-in-out infinite;
+}
+
+.animated-particles {
+  position: absolute;
+  inset: -60px;
+}
+
+.animated-particles .particle {
+  position: absolute;
+  border-radius: var(--radius-full);
+  animation: orbit linear infinite;
+}
+
+.particle.p1 { width: 12px; height: 12px; top: 10%; inset-inline-start: 10%; background: rgba(52, 211, 153, 0.4); animation-duration: 8s; }
+.particle.p2 { width: 8px; height: 8px; bottom: 20%; inset-inline-end: 15%; background: rgba(255, 255, 255, 0.25); animation-duration: 12s; animation-direction: reverse; }
+.particle.p3 { width: 16px; height: 16px; top: 50%; inset-inline-end: 5%; background: rgba(16, 185, 129, 0.3); animation-duration: 15s; }
+.particle.p4 { width: 6px; height: 6px; top: 30%; inset-inline-start: 30%; background: rgba(255, 255, 255, 0.2); animation-duration: 10s; animation-direction: reverse; }
+.particle.p5 { width: 10px; height: 10px; bottom: 10%; inset-inline-start: 20%; background: rgba(52, 211, 153, 0.35); animation-duration: 14s; }
+
+.illustration-title {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  margin-block-end: var(--space-4);
+  letter-spacing: -0.025em;
+}
+
+.illustration-tagline {
+  font-size: var(--text-xl);
+  opacity: 0.85;
+  font-weight: 300;
+}
+
+.illustration-overlay-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  z-index: 1;
+}
+
+/* ── Animations ────────────────────────────────── */
+
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(70px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(70px) rotate(-360deg); }
+}
