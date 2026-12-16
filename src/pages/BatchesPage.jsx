@@ -27,7 +27,8 @@ import { PrintableQrSheetModal } from '../components/qr/PrintableQrSheetModal';
 import './BatchesPage.css';
 
 export default function BatchesPage() {
-  const { activeCompany } = useAuth();
+  const { activeCompany, activeMembership } = useAuth();
+  const canManage = ['owner', 'admin', 'manager'].includes(activeMembership?.role);
   const navigate = useNavigate();
   const [batches, setBatches] = useState([]);
   const [products, setProducts] = useState([]);
@@ -303,16 +304,18 @@ export default function BatchesPage() {
           <h1 className="batches-title">دفعات الإنتاج وتوليد الرموز</h1>
           <p className="batches-subtitle">إدارة وتتبع تشغيلات المصانع، وإصدار وتصدير أكواد الـ QR والرموز السرية</p>
         </div>
-        <Button 
-          variant="primary" 
-          startIcon={<Plus size={18} />} 
-          onClick={() => {
-            handleGenerateBatchNum();
-            setIsCreateOpen(true);
-          }}
-        >
-          إنشاء دفعة جديدة
-        </Button>
+        {canManage && (
+          <Button 
+            variant="primary" 
+            startIcon={<Plus size={18} />} 
+            onClick={() => {
+              handleGenerateBatchNum();
+              setIsCreateOpen(true);
+            }}
+          >
+            إنشاء دفعة جديدة
+          </Button>
+        )}
       </header>
 
       {/* ── KPI Stats Grid ── */}
@@ -428,7 +431,7 @@ export default function BatchesPage() {
                   <th>تاريخ الإنتاج</th>
                   <th>تاريخ الانتهاء</th>
                   <th>الحالة</th>
-                  <th>الإجراءات</th>
+                  {canManage && <th>الإجراءات</th>}
                 </tr>
               </thead>
               <tbody>
@@ -471,29 +474,31 @@ export default function BatchesPage() {
                           {batch.status === 'ACTIVE' ? 'نشطة' : batch.status === 'COMPLETED' ? 'مكتملة' : 'معطلة'}
                         </Badge>
                       </td>
-                      <td>
-                        <div className="actions-cell">
-                          <button 
-                            className="action-btn-sm qr-btn"
-                            onClick={() => handleOpenQRModal(batch)}
-                            title="معاينة الـ QR وتصدير الأكواد"
-                          >
-                            <QrCode size={15} />
-                            <span>تصدير الرموز/QR</span>
-                          </button>
+                      {canManage && (
+                        <td>
+                          <div className="actions-cell">
+                            <button 
+                              className="action-btn-sm qr-btn"
+                              onClick={() => handleOpenQRModal(batch)}
+                              title="معاينة الـ QR وتصدير الأكواد"
+                            >
+                              <QrCode size={15} />
+                              <span>تصدير الرموز/QR</span>
+                            </button>
 
-                          <select
-                            className="status-select-sm"
-                            value={batch.status}
-                            onChange={(e) => handleStatusChange(batch.id, e.target.value)}
-                            title="تعديل حالة الدفعة"
-                          >
-                            <option value="ACTIVE">نشطة</option>
-                            <option value="COMPLETED">مكتملة</option>
-                            <option value="REVOKED">معطلة</option>
-                          </select>
-                        </div>
-                      </td>
+                            <select
+                              className="status-select-sm"
+                              value={batch.status}
+                              onChange={(e) => handleStatusChange(batch.id, e.target.value)}
+                              title="تعديل حالة الدفعة"
+                            >
+                              <option value="ACTIVE">نشطة</option>
+                              <option value="COMPLETED">مكتملة</option>
+                              <option value="REVOKED">معطلة</option>
+                            </select>
+                          </div>
+                        </td>
+                      )}
                     </tr>
                   );
                 })}
@@ -504,7 +509,7 @@ export default function BatchesPage() {
       </Card>
 
       {/* ── Create Batch Modal ── */}
-      {isCreateOpen && (
+      {canManage && isCreateOpen && (
         <div className="modal-overlay" onClick={() => !isSubmitting && setIsCreateOpen(false)}>
           <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">

@@ -30,21 +30,6 @@ export default function LoginPage() {
     }
   }, [inviteFromUrl]);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      const from = location.state?.from;
-      if (from && from !== '/login') {
-        navigate(from, { replace: true });
-      } else if (!hasCompany && isPlatformAdmin) {
-        navigate('/dashboard/admin', { replace: true });
-      } else if (!hasCompany) {
-        navigate('/onboarding', { replace: true });
-      } else {
-        navigate('/dashboard', { replace: true });
-      }
-    }
-  }, [isAuthenticated, hasCompany, isPlatformAdmin, navigate, location]);
-
   const tryConsumePendingInvite = async () => {
     const pendingToken = sessionStorage.getItem('bshar_pending_invite_token');
     if (!pendingToken) return false;
@@ -57,6 +42,45 @@ export default function LoginPage() {
       return false;
     }
   };
+
+  useEffect(() => {
+    let cancelled = false;
+    const handleAuthenticatedRedirect = async () => {
+      if (!isAuthenticated) return;
+      const pendingToken = sessionStorage.getItem('bshar_pending_invite_token');
+      if (pendingToken) {
+        try {
+          await companyService.acceptInvitation({ inviteToken: pendingToken });
+          sessionStorage.removeItem('bshar_pending_invite_token');
+          await refreshProfile();
+          if (!cancelled) {
+            navigate('/dashboard', { replace: true });
+          }
+          return;
+        } catch (err) {
+          sessionStorage.removeItem('bshar_pending_invite_token');
+          if (!cancelled) {
+            setError(err?.message || 'تعذر قبول الدعوة بالحساب المسجّل حالياً؛ تأكد من مطابقة البريد الإلكتروني.');
+          }
+        }
+      }
+      if (cancelled) return;
+      const from = location.state?.from;
+      if (from && from !== '/login') {
+        navigate(from, { replace: true });
+      } else if (!hasCompany && isPlatformAdmin) {
+        navigate('/dashboard/admin', { replace: true });
+      } else if (!hasCompany) {
+        navigate('/onboarding', { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
+    };
+    handleAuthenticatedRedirect();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, hasCompany, isPlatformAdmin, navigate, location, refreshProfile]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -176,6 +200,11 @@ export default function LoginPage() {
             </div>
           )}
 
+          {inviteFromUrl && !error && !infoMessage && (
+            <Alert variant="info" className="login-alert">
+              لديك دعوة للانضمام إلى شركة — سجّل الدخول أو اختر <strong>حساب جديد</strong> بنفس البريد الإلكتروني المدعو لتفعيل عضويتك تلقائياً.
+            </Alert>
+          )}
           {error && (
             <Alert variant="danger" className="login-alert">
               {error}

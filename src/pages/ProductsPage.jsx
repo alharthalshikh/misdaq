@@ -18,7 +18,8 @@ import { useAuth } from '../hooks/useAuth';
 import './ProductsPage.css';
 
 export default function ProductsPage() {
-  const { activeCompany } = useAuth();
+  const { activeCompany, activeMembership } = useAuth();
+  const canManage = ['owner', 'admin', 'manager'].includes(activeMembership?.role);
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -147,13 +148,15 @@ export default function ProductsPage() {
           <h1 className="products-title">إدارة المنتجات</h1>
           <p className="products-subtitle">سجل المنتجات المعتمدة، ورموز SKU المرتبطة بأنظمة التوثيق وتوليد الـ QR</p>
         </div>
-        <Button 
-          variant="primary" 
-          startIcon={<Plus size={18} />} 
-          onClick={() => setIsModalOpen(true)}
-        >
-          إضافة منتج جديد
-        </Button>
+        {canManage && (
+          <Button 
+            variant="primary" 
+            startIcon={<Plus size={18} />} 
+            onClick={() => setIsModalOpen(true)}
+          >
+            إضافة منتج جديد
+          </Button>
+        )}
       </header>
 
       {/* ── KPI Stats Grid ── */}
@@ -268,7 +271,7 @@ export default function ProductsPage() {
                   <th>الدفعات</th>
                   <th>الوحدات المسجلة</th>
                   <th>الحالة</th>
-                  <th>الإجراءات</th>
+                  {canManage && <th>الإجراءات</th>}
                 </tr>
               </thead>
               <tbody>
@@ -305,18 +308,20 @@ export default function ProductsPage() {
                         {item.status === 'active' ? 'نشط' : 'معطل'}
                       </Badge>
                     </td>
-                    <td>
-                      <div className="actions-cell">
-                        <button 
-                          className={`action-btn-sm ${item.status === 'active' ? 'toggle-active' : ''}`}
-                          onClick={() => handleToggleStatus(item)}
-                          title={item.status === 'active' ? 'تعطيل المنتج' : 'تنشيط المنتج'}
-                        >
-                          <Power size={14} />
-                          <span>{item.status === 'active' ? 'تعطيل' : 'تفعيل'}</span>
-                        </button>
-                      </div>
-                    </td>
+                    {canManage && (
+                      <td>
+                        <div className="actions-cell">
+                          <button 
+                            className={`action-btn-sm ${item.status === 'active' ? 'toggle-active' : ''}`}
+                            onClick={() => handleToggleStatus(item)}
+                            title={item.status === 'active' ? 'تعطيل المنتج' : 'تنشيط المنتج'}
+                          >
+                            <Power size={14} />
+                            <span>{item.status === 'active' ? 'تعطيل' : 'تفعيل'}</span>
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
@@ -326,7 +331,7 @@ export default function ProductsPage() {
       </Card>
 
       {/* ── Add Product Modal ── */}
-      {isModalOpen && (
+      {canManage && isModalOpen && (
         <div className="modal-overlay" onClick={() => !isSubmitting && setIsModalOpen(false)}>
           <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
