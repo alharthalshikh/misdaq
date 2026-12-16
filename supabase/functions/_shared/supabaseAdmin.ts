@@ -57,7 +57,16 @@ export function mapPgError(error: { message?: string; code?: string }): HttpErro
   const msg = error.message ?? "Database operation failed.";
   if (code === "42501") return new HttpError(403, msg, code);
   if (code === "P0002") return new HttpError(404, msg, code);
-  if (code === "23505") return new HttpError(409, msg, code);
+  if (code === "23505") {
+    if (msg.includes("uq_company_invitations_pending_email")) {
+      return new HttpError(
+        409,
+        "توجد دعوة معلّقة مسبقاً لهذا البريد الإلكتروني؛ يمكنك إلغاؤها من سجل الدعوات ثم إعادة الإرسال.",
+        code,
+      );
+    }
+    return new HttpError(409, msg, code);
+  }
   if (code === "22023" || code === "23514" || code === "P0001") {
     return new HttpError(400, msg, code);
   }
